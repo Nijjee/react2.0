@@ -183,3 +183,85 @@
   }
 }
 
+.currency-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.currency-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.currency-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.5rem 1rem var(--shadow-color);
+}
+
+.currency-code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.25rem;
+  padding: 0.5rem;
+  background-color: var(--badge-bg-color);
+  color: var(--text-color);
+  border-radius: 0.5rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+}
+
+.currency-name {
+  font-size: 0.85rem;
+  max-width: 130px;
+}
+
+.currency-change {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.currency-change.up { color: #198754; }
+.currency-change.down { color: #dc3545; }
+.currency-change.flat { color: #6c757d; }
+
+:root.dark .currency-change.up { color: #4ade80; }
+:root.dark .currency-change.down { color: #f87171; }
+
+.currency-source,
+.weather-source {
+  font-size: 0.85rem;
+}
+
+.weather-hero {
+  background-image: linear-gradient(135deg, rgba(13, 110, 253, 0.1), rgba(13, 202, 240, 0.06));
+}
+
+.weather-temp {
+  font-size: 3.5rem;
+  line-height: 1.1;
+}
+
+.hourly-strip {
+  scrollbar-width: thin;
+}
+
+.hour-card {
+  min-width: 64px;
+  flex-shrink: 0;
+}
+
+.hour-label {
+  font-size: 0.8rem;
+  margin-bottom: 0.25rem;
+}
+
+.day-label {
+  min-width: 110px;
+}
+
+@media (max-width: 576px) {
+  .day-text { display: none; }
+  .weather-temp { font-size: 2.5rem; }
+}
